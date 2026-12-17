@@ -1,0 +1,13 @@
+groups:
+  - name: wemos_hcsr04_alerts
+    rules:
+      - alert: WemosHcSr04TargetDown
+        expr: up{job="wemos_hcsr04"} == 0
+        for: 1m
+        labels:
+          severity: warning
+      - alert: WemosHcSr04CloseObject
+        expr: distance_cm{job="wemos_hcsr04"} < 10
+        for: 30s
+        labels:
+          severity: info
